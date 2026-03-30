@@ -1,0 +1,16 @@
+name = "us2dr"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# KV Namespace binding — create in Cloudflare dashboard first
+# Then add the ID here
+[[kv_namespaces]]
+binding = "US2DR"
+id = "YOUR_KV_NAMESPACE_ID_HERE"
+
+# Cron trigger — runs daily at 6am UTC (2am EST)
+[triggers]
+crons = ["0 6 * * *"]
+
+# Secrets (set via `wrangler secret put ANTHROPIC_API_KEY`)
+# ANTHROPIC_API_KEY = sk-ant-...

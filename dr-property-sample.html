@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US2DR — Investment Listing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface2: #f3f0ec;
+    --border: #e2ddd6;
+    --ink: #1a1a1a;
+    --ink2: #5a5550;
+    --muted: #9a948c;
+    --ocean: #1a6b5a;
+    --ocean-light: #e8f4f0;
+    --coral: #c4583a;
+    --coral-light: #fdf0ec;
+    --gold: #b08d3e;
+    --gold-light: #fdf6e8;
+    --font-head: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c1.5 3 2 8 0 12s-5 6-3 10c2 3 6 3 8 6s0 7-2 9' stroke='%23e2ddd6' stroke-width='0.5' fill='none' opacity='0.3'/%3E%3C/svg%3E");
+  }
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    border-top: 3px solid;
+    border-image: linear-gradient(90deg, var(--ocean), #2a9d8f, var(--gold), var(--coral)) 1;
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo { font-family: var(--font-head); font-size: 1.4rem; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .logo span { color: var(--ocean); }
+  .header-nav { display: flex; gap: 24px; align-items: center; }
+  .header-nav a { font-size: 0.85rem; color: var(--ink2); text-decoration: none; font-weight: 500; cursor: pointer; }
+  .header-nav a:hover { color: var(--ocean); }
+  .btn-contact { background: var(--ocean); color: white; border: none; padding: 10px 20px; border-radius: 6px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .btn-contact:hover { background: #155a4c; }
+  .breadcrumb { max-width: 1100px; margin: 0 auto; padding: 14px 24px; font-size: 0.78rem; color: var(--muted); }
+  .breadcrumb a { color: var(--ocean); text-decoration: none; }
+  .listing-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 200px 200px; gap: 6px; border-radius: 12px; overflow: hidden; grid-column: 1 / -1; }
+  .gallery-main { grid-row: 1 / -1; background: #d4cec6 url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80') center/cover; position: relative; }
+  .gallery-thumb { background: #d4cec6; background-size: cover; background-position: center; }
+  .gallery-thumb:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80'); }
+  .gallery-thumb:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c0?w=400&q=80'); }
+  .photo-count { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.65); color: white; padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 500; }
+  .listing-main h1 { font-family: var(--font-head); font-size: 1.7rem; line-height: 1.3; margin-bottom: 6px; }
+  .listing-location { color: var(--ink2); font-size: 0.9rem; margin-bottom: 20px; }
+  .listing-location svg { vertical-align: -2px; margin-right: 4px; }
+  .listing-specs { display: flex; gap: 24px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 28px; flex-wrap: wrap; }
+  .spec { display: flex; flex-direction: column; gap: 2px; }
+  .spec-value { font-size: 1.1rem; font-weight: 600; }
+  .spec-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .spec-secondary { font-size: 0.62rem; opacity: 0.6; }
+  .analysis-section { margin-bottom: 28px; }
+  .analysis-section h2 { font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .ai-badge { font-family: var(--font-body); font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; background: var(--ocean-light); color: var(--ocean); padding: 3px 8px; border-radius: 3px; }
+  .analysis-text { font-size: 0.92rem; color: var(--ink2); line-height: 1.7; }
+  .scorecard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 28px; }
+  .scorecard h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 14px; }
+  .score-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--surface2); font-size: 0.88rem; }
+  .score-row:last-child { border-bottom: none; }
+  .score-label { color: var(--ink2); }
+  .score-value { font-weight: 600; }
+  .score-high { color: var(--ocean); }
+  .score-mid { color: var(--gold); }
+  .score-low { color: var(--coral); }
+  .score-bar-wrap { width: 80px; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-left: 12px; display: inline-block; vertical-align: middle; }
+  .score-bar { height: 100%; border-radius: 3px; }
+  .bar-high { background: var(--ocean); }
+  .bar-mid { background: var(--gold); }
+  .bar-low { background: var(--coral); }
+  .opportunity { background: var(--ocean-light); border: 1px solid #c0ddd4; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
+  .opportunity h3 { font-family: var(--font-head); font-size: 1rem; color: var(--ocean); margin-bottom: 10px; }
+  .opp-item { font-size: 0.85rem; color: var(--ink2); padding: 5px 0 5px 20px; position: relative; }
+  .opp-item::before { content: '→'; position: absolute; left: 0; color: var(--ocean); font-weight: 600; }
+  .caveats { background: var(--coral-light); border: 1px solid #e8d0c8; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
+  .caveats h3 { font-family: var(--font-head); font-size: 1rem; color: var(--coral); margin-bottom: 10px; }
+  .caveat-item { font-size: 0.85rem; color: var(--ink2); padding: 5px 0 5px 20px; position: relative; }
+  .caveat-item::before { content: '⚠'; position: absolute; left: 0; font-size: 0.75rem; }
+  .sidebar { position: sticky; top: 24px; align-self: start; }
+  .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .price-main { font-family: var(--font-head); font-size: 2rem; color: var(--ink); margin-bottom: 4px; }
+  .price-per-sqft { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .price-local { margin-bottom: 16px; }
+  .price-badge { background: var(--ocean-light); border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; color: var(--ocean); font-weight: 500; margin-bottom: 20px; text-align: center; }
+  .contact-cta { width: 100%; background: var(--ocean); color: white; border: none; padding: 14px; border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.15s; margin-bottom: 10px; }
+  .contact-cta:hover { background: #155a4c; transform: translateY(-1px); }
+  .contact-sub { text-align: center; font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+  .property-details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .property-details h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 12px; }
+  .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--surface2); font-size: 0.85rem; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { color: var(--muted); }
+  .detail-value { font-weight: 500; }
+  .amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .amenity-tag { font-size: 0.75rem; padding: 4px 10px; background: var(--surface2); border-radius: 20px; color: var(--ink2); }
+  .disclaimer { grid-column: 1 / -1; font-size: 0.72rem; color: var(--muted); text-align: center; padding-top: 24px; border-top: 1px solid var(--border); line-height: 1.6; }
+  /* How This Works page */
+  .page-content { max-width: 780px; margin: 0 auto; padding: 40px 24px 60px; }
+  .page-content h1 { font-family: var(--font-head); font-size: 2rem; margin-bottom: 32px; }
+  .process-step { display: flex; gap: 18px; margin-bottom: 28px; }
+  .step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--ocean); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; margin-top: 2px; }
+  .step-text { font-size: 0.95rem; color: var(--ink2); line-height: 1.7; }
+  .step-text strong { color: var(--ink); }
+  .about-section { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+  .about-section h2 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 20px; }
+  .about-text { font-size: 0.95rem; color: var(--ink2); line-height: 1.8; margin-bottom: 16px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  @media (max-width: 768px) {
+    .listing-page { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; grid-template-rows: 250px; }
+    .gallery-thumb { display: none; }
+    .header-nav a:not(.btn-contact) { display: none; }
+    .sidebar { position: static; }
+    .listing-specs { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" onclick="showTab('listing')">US<span>2DR</span></a>
+    <nav class="header-nav">
+      <a onclick="showTab('listing')">Browse</a>
+      <a onclick="showTab('how')">How This Works</a>
+      <button class="btn-contact">Inquire</button>
+    </nav>
+  </div>
+</header>
+
+<!-- LISTING PAGE -->
+<div class="tab-content active" id="tab-listing">
+<div class="breadcrumb">
+  <a href="#">Santo Domingo</a> → <a href="#">Santo Domingo Este</a> → Dual-Unit Residential Home, Prado Oriental
+</div>
+<div class="listing-page">
+  <div class="gallery">
+    <div class="gallery-main"><div class="photo-count">📷 10 Photos</div></div>
+    <div class="gallery-thumb"></div>
+    <div class="gallery-thumb"></div>
+  </div>
+
+  <div class="listing-main">
+    <h1>Dual-Unit Residential Home with Rental Income</h1>
+    <div class="listing-location">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Santo Domingo Este, Dominican Republic — Prado Oriental
+    </div>
+
+    <div class="listing-specs">
+      <div class="spec"><span class="spec-value">6</span><span class="spec-label">Bedrooms</span></div>
+      <div class="spec"><span class="spec-value">4</span><span class="spec-label">Bathrooms</span></div>
+      <div class="spec"><span class="spec-value">3,014 ft²</span><span class="spec-label">Built Area <span class="spec-secondary">(280 m²)</span></span></div>
+      <div class="spec"><span class="spec-value">1,615 ft²</span><span class="spec-label">Lot Size <span class="spec-secondary">(150 m²)</span></span></div>
+      <div class="spec"><span class="spec-value">2-Car</span><span class="spec-label">Parking</span></div>
+    </div>
+
+    <div class="analysis-section">
+      <h2>Investment Overview <span class="ai-badge">Specialized Analysis</span></h2>
+      <p class="analysis-text">This is a two-story property set up as two fully independent residential units on a single lot in Santo Domingo Este. The ground floor (3 bed / 2 bath) is currently rented at $187/month, putting money in your pocket from day one. The second floor is brand new and move-in ready — live in it, rent it out, or do both. At just over 3,000 sq ft of living space on a ~1,600 sq ft lot, the density is excellent for this price point. The Prado Oriental area is a growing residential neighborhood with improving infrastructure and strong local rental demand from Dominican families and working professionals.</p>
+    </div>
+
+    <div class="scorecard">
+      <h3>Investment Scorecard</h3>
+      <div class="score-row"><span class="score-label">Long-term Rental Yield</span><span><span class="score-value score-high">Strong</span><span class="score-bar-wrap"><span class="score-bar bar-high" style="width:80%"></span></span></span></div>
+      <div class="score-row"><span class="score-label">Short-term / Airbnb Potential</span><span><span class="score-value score-mid">Moderate</span><span class="score-bar-wrap"><span class="score-bar bar-mid" style="width:50%"></span></span></span></div>
+      <div class="score-row"><span class="score-label">Appreciation Potential</span><span><span class="score-value score-mid">Moderate</span><span class="score-bar-wrap"><span class="score-bar bar-mid" style="width:55%"></span></span></span></div>
+      <div class="score-row"><span class="score-label">Ease of Remote Management</span><span><span class="score-value score-high">High</span><span class="score-bar-wrap"><span class="score-bar bar-high" style="width:75%"></span></span></span></div>
+      <div class="score-row"><span class="score-label">Entry Price</span><span><span class="score-value score-high">Very Accessible</span><span class="score-bar-wrap"><span class="score-bar bar-high" style="width:88%"></span></span></span></div>
+    </div>
+
+    <div class="opportunity">
+      <h3>Why This Could Work</h3>
+      <div class="opp-item">Already generating $187/month in rental income from the ground floor tenant</div>
+      <div class="opp-item">Rent both units for an estimated $375/month — that's $4,500/year in passive income</div>
+      <div class="opp-item">At $93,500, that's a ~4.8% gross yield — competitive for Caribbean real estate</div>
+      <div class="opp-item">Two independent units means your vacancy risk is cut in half</div>
+      <div class="opp-item">Santo Domingo Este is the fastest-growing municipality in the DR — strong appreciation potential</div>
+      <div class="opp-item">Santo Domingo has an active Airbnb market driven by diaspora travelers, business visitors, and domestic tourism — average nightly rates for a 3-bed in this area run $45–65 with steady year-round demand</div>
+    </div>
+
+    <div class="caveats">
+      <h3>What to Watch</h3>
+      <div class="caveat-item">This is a residential neighborhood — Airbnb demand here is driven by Dominican diaspora and business travelers, not resort tourism. Solid and consistent, but not Punta Cana numbers</div>
+      <div class="caveat-item">The lot is about 1,600 sq ft — no room for a pool or significant additions</div>
+      <div class="caveat-item">Title verification is essential — a Dominican attorney should confirm clear title (<em>Certificado de Título</em>) before you commit</div>
+      <div class="caveat-item">Dominican transfer tax is 3% of assessed value — budget ~$2,800 at closing</div>
+      <div class="caveat-item">For remote ownership, you'll want a local property manager — expect $50–75/month</div>
+    </div>
+
+    <div class="analysis-section">
+      <h2>Full Description</h2>
+      <p class="analysis-text">Two completely independent homes on one lot — first and second floor, each with their own entrance. First floor: 3 bedrooms, 2 bathrooms, open living and dining area, kitchen, covered carport, and laundry — currently rented to a tenant at $187/month. Second floor: Brand new, never lived in — 3 bedrooms, 2 bathrooms, laundry area, and a gallery balcony with neighborhood views. Two parking spaces. Located in the Prado Oriental sector of Santo Domingo Este, minutes from Autopista San Isidro and major shopping and commercial areas.</p>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;font-style:italic;">Original listing in Spanish from local Dominican portal · Translated and analyzed for international investors</p>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="price-card">
+      <div class="price-main">$93,500</div>
+      <div class="price-per-sqft">$31 per ft² <span style="opacity:0.5;">· $334/m²</span></div>
+      <div class="price-local">
+        <span style="font-size:0.75rem;color:var(--muted);">Local listing price:</span>
+        <span style="font-size:0.8rem;color:var(--ink2);font-weight:500;margin-left:4px;">RD$5,500,000</span>
+      </div>
+      <div class="price-badge">Listed at local Dominican pricing — no international markup</div>
+      <button class="contact-cta">Inquire About This Property →</button>
+      <p class="contact-sub">Your inquiry goes directly to our team. No commitment, no fees until you decide to move forward.</p>
+    </div>
+
+    <div class="property-details">
+      <h3>Property Details</h3>
+      <div class="detail-row"><span class="detail-label">Type</span><span class="detail-value">House (Dual Unit)</span></div>
+      <div class="detail-row"><span class="detail-label">Condition</span><span class="detail-value">Pre-owned + New (2nd floor)</span></div>
+      <div class="detail-row"><span class="detail-label">Built Area</span><span class="detail-value">3,014 ft² <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(280 m²)</span></span></div>
+      <div class="detail-row"><span class="detail-label">Lot Size</span><span class="detail-value">1,615 ft² <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(150 m²)</span></span></div>
+      <div class="detail-row"><span class="detail-label">Bedrooms</span><span class="detail-value">6 (3 per unit)</span></div>
+      <div class="detail-row"><span class="detail-label">Bathrooms</span><span class="detail-value">4 (2 per unit)</span></div>
+      <div class="detail-row"><span class="detail-label">Parking</span><span class="detail-value">2 vehicles</span></div>
+      <div class="detail-row"><span class="detail-label">Current Income</span><span class="detail-value" style="color:var(--ocean);font-weight:600;">$187/mo (1st floor)</span></div>
+      <div class="detail-row"><span class="detail-label">Est. Transfer Tax (3%)</span><span class="detail-value">~$2,800</span></div>
+      <div class="detail-row"><span class="detail-label">Annual Property Tax</span><span class="detail-value">Exempt <span style="color:var(--ocean);font-size:0.75rem;">(under threshold)</span></span></div>
+      <div class="amenities">
+        <span class="amenity-tag">Running Water</span>
+        <span class="amenity-tag">Balcony</span>
+        <span class="amenity-tag">Terrace</span>
+        <span class="amenity-tag">Laundry</span>
+        <span class="amenity-tag">Carport</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">Listing data sourced from Dominican Republic property portals and translated for English-speaking investors. All investments carry risk. Title verification, legal review, and independent appraisal strongly recommended before purchase. US2DR acts as a facilitation service — our fee is separate from the property listing price.</div>
+</div>
+</div>
+
+<!-- HOW THIS WORKS -->
+<div class="tab-content" id="tab-how">
+<div class="page-content">
+  <h1>How This Works</h1>
+
+  <div class="process-step"><div class="step-num">1</div><div class="step-text"><strong>Browse properties sourced from local Dominican listings</strong> — the same inventory locals see, not the marked-up international versions</div></div>
+  <div class="process-step"><div class="step-num">2</div><div class="step-text"><strong>Every listing includes a specialized investment breakdown in plain English</strong> — rental potential, costs, risks, and opportunity</div></div>
+  <div class="process-step"><div class="step-num">3</div><div class="step-text"><strong>Inquire on anything that catches your eye</strong> — no commitment, just a conversation</div></div>
+  <div class="process-step"><div class="step-num">4</div><div class="step-text"><strong>We verify the property is available</strong>, get updated photos and details, and answer your questions firsthand</div></div>
+  <div class="process-step"><div class="step-num">5</div><div class="step-text"><strong>When you're ready to move forward, we handle everything</strong> — negotiations, legal coordination, translation, and paperwork. We lead the entire process and keep you informed at every step. You're not navigating a foreign country alone — we're your face on the ground</div></div>
+  <div class="process-step"><div class="step-num">6</div><div class="step-text"><strong>Before anything is finalized, we do a last-look review</strong> on every detail to make sure your interests are fully represented and protected. No surprises, ever</div></div>
+  <div class="process-step"><div class="step-num">7</div><div class="step-text"><strong>After the sale, we can help you put the property to work</strong> — whether that's finding a long-term renter, setting up an Airbnb listing, or arranging ongoing management of staging, reservations, and maintenance</div></div>
+
+  <div class="about-section">
+    <h2>Who We Are</h2>
+    <p class="about-text">We're Nick and Cale, two Americans who split time between the US and the Dominican Republic, living in both Oklahoma and Santiago de los Caballeros. We've been friends for 26 years, and with Nick being half-Dominican, he has family across both countries. Over the years we've built a strong network of relationships across various industries on the island.</p>
+    <p class="about-text">In real estate, we noticed a massive price gap between American-facing sites and the local Dominican market. Properties that should sell for $50,000–$60,000 were being listed for tens of thousands more on English-language platforms. The Dominican government welcomes foreign investment with open arms — but that doesn't mean anyone's looking out for you when it comes to getting a fair deal.</p>
+    <p class="about-text">That's where we come in. We guide you through every step — answering your questions or getting them to the people who can, navigating the language barrier in negotiations, coordinating with trusted legal professionals, providing insight into the subtle cultural differences that matter in a transaction, and doing a final review on everything to make sure your interests are always represented and protected. When you work with us, you have someone physically in the country, someone who speaks the language, and someone whose only job is making sure you never overpay or get caught off guard.</p>
+    <p class="about-text">We also offer after-sale services: help finding a reliable long-term renter, setting up your property on Airbnb, and ongoing management of staging, reservations, and maintenance if you want hands-off income.</p>
+    <p class="about-text">Our fee is 10% of the original listing price for the full service. That means we have every incentive to negotiate the best deal for you — the lower we get your price, the more value we've proven.</p>
+  </div>
+</div>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

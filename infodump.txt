@@ -1,0 +1,11 @@
+https://us2drsite.cale-briscoe.workers.dev/
+
+https://formspree.io/forms/xojkaqwb/submissions
+
+analyse new submissions
+https://us2dr.cale-briscoe.workers.dev/api/analyze-all
+
+for new scraping, ask claude
+
+anthropic api key
+(removed — stored in env vars)

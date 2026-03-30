@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US2DR — Dominican Republic Real Estate for International Investors</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5; --surface: #ffffff; --surface2: #f3f0ec;
+  --border: #e2ddd6; --ink: #1a1a1a; --ink2: #5a5550; --muted: #9a948c;
+  --ocean: #1a6b5a; --ocean-light: #e8f4f0;
+  --coral: #c4583a; --coral-light: #fdf0ec;
+  --gold: #b08d3e; --gold-light: #fdf6e8;
+  --font-head: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+a { color: var(--ocean); text-decoration: none; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 0; border-top: 3px solid; border-image: linear-gradient(90deg, var(--ocean), #2a9d8f, var(--gold), var(--coral)) 1; }
+.header-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-head); font-size: 1.4rem; color: var(--ink); cursor: pointer; }
+.logo span { color: var(--ocean); }
+.header-nav { display: flex; gap: 24px; align-items: center; }
+.header-nav a { font-size: 0.85rem; color: var(--ink2); font-weight: 500; cursor: pointer; }
+.header-nav a:hover { color: var(--ocean); }
+.btn-primary { background: var(--ocean); color: white; border: none; padding: 10px 20px; border-radius: 6px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.btn-primary:hover { background: #155a4c; }
+
+/* Tab system */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ────────────────────────────────────── */
+/*  BROWSE PAGE                          */
+/* ────────────────────────────────────── */
+.browse-hero { max-width: 1100px; margin: 0 auto; padding: 40px 24px 20px; }
+.browse-hero h1 { font-family: var(--font-head); font-size: 2rem; margin-bottom: 8px; }
+.browse-hero p { color: var(--ink2); font-size: 0.95rem; max-width: 600px; }
+
+.browse-filters { max-width: 1100px; margin: 0 auto; padding: 0 24px 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.filter-select { font-family: var(--font-body); font-size: 0.85rem; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239a948c'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.filter-select:focus { border-color: var(--ocean); outline: none; }
+.search-input { font-family: var(--font-body); font-size: 0.85rem; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); width: 220px; }
+.search-input:focus { border-color: var(--ocean); outline: none; }
+.filter-count { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+
+.property-grid { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+.property-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: all 0.2s; }
+.property-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.card-img { height: 200px; background: #d4cec6; background-size: cover; background-position: center; position: relative; }
+.card-tag { position: absolute; top: 10px; left: 10px; background: var(--ocean); color: white; font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+.card-photos { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: white; font-size: 0.7rem; padding: 3px 8px; border-radius: 12px; }
+.card-body { padding: 16px; }
+.card-price { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 4px; }
+.card-location { font-size: 0.8rem; color: var(--ink2); margin-bottom: 8px; }
+.card-specs { display: flex; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+.card-hook { font-size: 0.82rem; color: var(--ink2); line-height: 1.5; }
+.card-local-price { font-size: 0.72rem; color: var(--muted); margin-top: 8px; }
+
+.empty-state { text-align: center; padding: 60px 24px; color: var(--muted); }
+.empty-state h2 { font-family: var(--font-head); font-size: 1.3rem; color: var(--ink2); margin-bottom: 8px; }
+
+/* Settings bar */
+.settings-bar { max-width: 1100px; margin: 0 auto; padding: 20px 24px; }
+.settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+.settings-card h2 { font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 16px; }
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: 0.82rem; color: var(--ink2); margin-bottom: 4px; }
+.form-input { font-family: var(--font-body); font-size: 0.85rem; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); width: 100%; max-width: 500px; }
+
+/* ────────────────────────────────────── */
+/*  LISTING PAGE                         */
+/* ────────────────────────────────────── */
+.listing-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+.breadcrumb { max-width: 1100px; margin: 0 auto; padding: 14px 24px; font-size: 0.78rem; color: var(--muted); }
+.listing-page { display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+.gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 200px 200px; gap: 6px; border-radius: 12px; overflow: hidden; grid-column: 1 / -1; }
+.gallery-main { grid-row: 1 / -1; background: #d4cec6; background-size: cover; background-position: center; position: relative; }
+.gallery-thumb { background: #d4cec6; background-size: cover; background-position: center; }
+.photo-count { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.65); color: white; padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; }
+.listing-main h1 { font-family: var(--font-head); font-size: 1.7rem; line-height: 1.3; margin-bottom: 6px; }
+.listing-location { color: var(--ink2); font-size: 0.9rem; margin-bottom: 20px; }
+.listing-specs { display: flex; gap: 24px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 28px; flex-wrap: wrap; }
+.spec { display: flex; flex-direction: column; gap: 2px; }
+.spec-value { font-size: 1.1rem; font-weight: 600; }
+.spec-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.spec-secondary { font-size: 0.62rem; opacity: 0.6; }
+.section { margin-bottom: 28px; }
+.section h2 { font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.ai-badge { font-family: var(--font-body); font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; background: var(--ocean-light); color: var(--ocean); padding: 3px 8px; border-radius: 3px; }
+.section-text { font-size: 0.92rem; color: var(--ink2); line-height: 1.7; }
+.scorecard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 28px; }
+.scorecard h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 14px; }
+.score-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--surface2); font-size: 0.88rem; }
+.score-row:last-child { border-bottom: none; }
+.score-label { color: var(--ink2); }
+.score-val { font-weight: 600; }
+.s-high { color: var(--ocean); }
+.s-mid { color: var(--gold); }
+.s-low { color: var(--coral); }
+.bar-wrap { width: 80px; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-left: 12px; display: inline-block; vertical-align: middle; }
+.bar { height: 100%; border-radius: 3px; }
+.b-high { background: var(--ocean); }
+.b-mid { background: var(--gold); }
+.b-low { background: var(--coral); }
+.opp-box { background: var(--ocean-light); border: 1px solid #c0ddd4; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
+.opp-box h3 { font-family: var(--font-head); font-size: 1rem; color: var(--ocean); margin-bottom: 10px; }
+.opp-item { font-size: 0.85rem; color: var(--ink2); padding: 5px 0 5px 20px; position: relative; }
+.opp-item::before { content: '→'; position: absolute; left: 0; color: var(--ocean); font-weight: 600; }
+.caveat-box { background: var(--coral-light); border: 1px solid #e8d0c8; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
+.caveat-box h3 { font-family: var(--font-head); font-size: 1rem; color: var(--coral); margin-bottom: 10px; }
+.caveat-item { font-size: 0.85rem; color: var(--ink2); padding: 5px 0 5px 20px; position: relative; }
+.caveat-item::before { content: '⚠'; position: absolute; left: 0; font-size: 0.75rem; }
+
+/* Sidebar */
+.sidebar { position: sticky; top: 24px; align-self: start; }
+.price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+.price-main { font-family: var(--font-head); font-size: 2rem; color: var(--ink); margin-bottom: 4px; }
+.price-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+.price-local { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; }
+.price-badge { background: var(--ocean-light); border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; color: var(--ocean); font-weight: 500; margin-bottom: 20px; text-align: center; }
+.contact-cta { width: 100%; background: var(--ocean); color: white; border: none; padding: 14px; border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+.contact-cta:hover { background: #155a4c; }
+.contact-sub { text-align: center; font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+.detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+.detail-card h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 12px; }
+.detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--surface2); font-size: 0.85rem; }
+.detail-row:last-child { border-bottom: none; }
+.detail-label { color: var(--muted); }
+.detail-val { font-weight: 500; }
+.amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.amenity { font-size: 0.75rem; padding: 4px 10px; background: var(--surface2); border-radius: 20px; color: var(--ink2); }
+.disclaimer { font-size: 0.72rem; color: var(--muted); text-align: center; padding-top: 24px; border-top: 1px solid var(--border); line-height: 1.6; grid-column: 1 / -1; }
+
+/* Analyze button */
+.analyze-btn { background: var(--gold); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; cursor: pointer; margin: 20px 0; }
+.analyze-btn:hover { background: #9a7a32; }
+.analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* How This Works */
+.page-content { max-width: 780px; margin: 0 auto; padding: 40px 24px 60px; }
+.page-content h1 { font-family: var(--font-head); font-size: 2rem; margin-bottom: 32px; }
+.process-step { display: flex; gap: 18px; margin-bottom: 28px; }
+.step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--ocean); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+.step-text { font-size: 0.95rem; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--ink); }
+.about-section { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+.about-section h2 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 20px; }
+.about-text { font-size: 0.95rem; color: var(--ink2); line-height: 1.8; margin-bottom: 16px; }
+
+/* Loading */
+.loading { text-align: center; padding: 40px; color: var(--muted); }
+.spinner { display: inline-block; width: 24px; height: 24px; border: 2px solid var(--border); border-top-color: var(--ocean); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Inquiry Modal */
+.inquiry-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+.inquiry-overlay.open { display: flex; }
+.inquiry-modal { background: var(--surface); border-radius: 14px; padding: 32px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+.inquiry-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.5rem; color: var(--muted); cursor: pointer; }
+.inquiry-close:hover { color: var(--ink); }
+.inq-label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink2); margin-bottom: 4px; }
+.inq-input { font-family: var(--font-body); font-size: 0.88rem; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--ink); width: 100%; transition: border-color 0.15s; }
+.inq-input:focus { border-color: var(--ocean); outline: none; }
+.inq-textarea { resize: vertical; min-height: 70px; }
+
+@media (max-width: 768px) {
+  .listing-page { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; grid-template-rows: 250px; }
+  .gallery-thumb { display: none; }
+  .header-nav a:not(.btn-primary) { display: none; }
+  .sidebar { position: static; }
+  .browse-filters { flex-direction: column; align-items: stretch; }
+  .search-input { width: 100%; }
+  .filter-count { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <span class="logo" onclick="showTab('browse')">US<span>2DR</span></span>
+    <nav class="header-nav">
+      <a onclick="showTab('browse')">Browse</a>
+      <a onclick="showTab('how')">How This Works</a>
+      <a onclick="showTab('settings')">Settings</a>
+      <button class="btn-primary" onclick="openInquiry()">Inquire</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════ BROWSE PAGE ═══════════ -->
+<div class="tab-content active" id="tab-browse">
+  <div class="browse-hero">
+    <h1>Dominican Republic Properties</h1>
+    <p>Investment properties sourced from local Dominican listings — the same inventory locals see, translated and analyzed for international investors.</p>
+  </div>
+
+  <div class="browse-filters">
+    <select class="filter-select" id="fRegion" onchange="renderGrid()">
+      <option value="">All Locations</option>
+    </select>
+    <select class="filter-select" id="fType" onchange="renderGrid()">
+      <option value="">All Types</option>
+      <option value="House">Houses</option>
+      <option value="Villa">Villas</option>
+      <option value="Apartment">Apartments</option>
+    </select>
+    <select class="filter-select" id="fPrice" onchange="renderGrid()">
+      <option value="">Any Price</option>
+      <option value="50000">Under $50K</option>
+      <option value="100000">Under $100K</option>
+      <option value="200000">Under $200K</option>
+      <option value="500000">Under $500K</option>
+    </select>
+    <select class="filter-select" id="fBeds" onchange="renderGrid()">
+      <option value="">Any Beds</option>
+      <option value="1">1+</option>
+      <option value="2">2+</option>
+      <option value="3">3+</option>
+      <option value="4">4+</option>
+    </select>
+    <select class="filter-select" id="fSort" onchange="renderGrid()">
+      <option value="newest">Newest</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="sqft-desc">Largest First</option>
+    </select>
+    <input class="search-input" type="text" placeholder="Search locations..." oninput="renderGrid()" id="fSearch">
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+
+  <div class="property-grid" id="propertyGrid">
+    <div class="loading"><div class="spinner"></div><br>Loading properties...</div>
+  </div>
+</div>
+
+<!-- ═══════════ LISTING PAGE ═══════════ -->
+<div class="tab-content" id="tab-listing">
+  <div class="breadcrumb" id="listingBreadcrumb"></div>
+  <div class="listing-wrap">
+    <div class="listing-page" id="listingContent">
+      <div class="loading" style="grid-column:1/-1"><div class="spinner"></div><br>Loading listing...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HOW THIS WORKS ═══════════ -->
+<div class="tab-content" id="tab-how">
+<div class="page-content">
+  <h1>How This Works</h1>
+  <div class="process-step"><div class="step-num">1</div><div class="step-text"><strong>Browse properties sourced from local Dominican listings</strong> — the same inventory locals see, not the marked-up international versions</div></div>
+  <div class="process-step"><div class="step-num">2</div><div class="step-text"><strong>Every listing includes a specialized investment breakdown in plain English</strong> — rental potential, costs, risks, and opportunity</div></div>
+  <div class="process-step"><div class="step-num">3</div><div class="step-text"><strong>Inquire on anything that catches your eye</strong> — no commitment, just a conversation</div></div>
+  <div class="process-step"><div class="step-num">4</div><div class="step-text"><strong>We verify the property is available</strong>, get updated photos and details, and answer your questions firsthand</div></div>
+  <div class="process-step"><div class="step-num">5</div><div class="step-text"><strong>When you're ready to move forward, we handle everything</strong> — negotiations, legal coordination, translation, and paperwork. We lead the entire process and keep you informed at every step. You're not navigating a foreign country alone — we're your face on the ground</div></div>
+  <div class="process-step"><div class="step-num">6</div><div class="step-text"><strong>Before anything is finalized, we do a last-look review</strong> on every detail to make sure your interests are fully represented and protected. No surprises, ever</div></div>
+  <div class="process-step"><div class="step-num">7</div><div class="step-text"><strong>After the sale, we can help you put the property to work</strong> — whether that's finding a long-term renter, setting up an Airbnb listing, or arranging ongoing management of staging, reservations, and maintenance</div></div>
+
+  <div class="about-section">
+    <h2>Who We Are</h2>
+    <p class="about-text">We're Nick and Cale, two Americans who split time between the US and the Dominican Republic, living in both Oklahoma and Santiago de los Caballeros. We've been friends for 26 years, and with Nick being half-Dominican, he has family across both countries. Over the years we've built a strong network of relationships across various industries on the island.</p>
+    <p class="about-text">In real estate, we noticed a massive price gap between American-facing sites and the local Dominican market. Properties that should sell for $50,000–$60,000 were being listed for tens of thousands more on English-language platforms. The Dominican government welcomes foreign investment with open arms — but that doesn't mean anyone's looking out for you when it comes to getting a fair deal.</p>
+    <p class="about-text">That's where we come in. We guide you through every step — answering your questions or getting them to the people who can, navigating the language barrier in negotiations, coordinating with trusted legal professionals, providing insight into the subtle cultural differences that matter in a transaction, and doing a final review on everything to make sure your interests are always represented and protected. When you work with us, you have someone physically in the country, someone who speaks the language, and someone whose only job is making sure you never overpay or get caught off guard.</p>
+    <p class="about-text">We also offer after-sale services: help finding a reliable long-term renter, setting up your property on Airbnb, and ongoing management of staging, reservations, and maintenance if you want hands-off income.</p>
+    <p class="about-text">Our fee is 10% of the original listing price for the full service. That means we have every incentive to negotiate the best deal for you — the lower we get your price, the more value we've proven.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ SETTINGS ═══════════ -->
+<div class="tab-content" id="tab-settings">
+  <div class="settings-bar">
+    <div class="settings-card">
+      <h2>Settings</h2>
+      <div class="form-row">
+        <label>Worker API URL</label>
+        <input class="form-input" type="text" id="workerUrl" placeholder="https://us2dr.YOUR-NAME.workers.dev">
+      </div>
+      <div class="form-row">
+        <label>Anthropic API Key (for analysis)</label>
+        <input class="form-input" type="password" id="apiKey" placeholder="sk-ant-...">
+      </div>
+      <button class="btn-primary" onclick="saveConfig()" style="margin-top:10px;">Save & Load Listings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Inquiry Modal -->
+<div class="inquiry-overlay" id="inquiryModal" onclick="closeInquiry(event)">
+  <div class="inquiry-modal" onclick="event.stopPropagation()">
+    <button class="inquiry-close" onclick="closeInquiry()">&times;</button>
+    <div id="inquiryForm">
+      <h2 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:4px;">Get in Touch</h2>
+      <p style="font-size:0.85rem;color:var(--ink2);margin-bottom:20px;">We'll get back to you within 24 hours with next steps.</p>
+      <div id="inquiryProperty"></div>
+      <div id="inquiryFormEl" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="hidden" name="property" id="inqPropertyInfo">
+        <div>
+          <label class="inq-label">Full Name *</label>
+          <input class="inq-input" type="text" name="name" id="inqName" required placeholder="John Smith">
+        </div>
+        <div>
+          <label class="inq-label">Email *</label>
+          <input class="inq-input" type="email" name="email" id="inqEmail" required placeholder="john@example.com">
+        </div>
+        <div>
+          <label class="inq-label">Phone / WhatsApp</label>
+          <input class="inq-input" type="tel" name="phone" id="inqPhone" placeholder="+1 (555) 123-4567">
+        </div>
+        <div>
+          <label class="inq-label">What interests you about this property?</label>
+          <select class="inq-input" name="interest" id="inqInterest">
+            <option value="">Select one...</option>
+            <option value="Investment / rental income">Investment / rental income</option>
+            <option value="Vacation home">Vacation home</option>
+            <option value="Relocation">Relocation</option>
+            <option value="Airbnb opportunity">Airbnb opportunity</option>
+            <option value="Just exploring options">Just exploring options</option>
+          </select>
+        </div>
+        <div>
+          <label class="inq-label">Have you purchased international property before?</label>
+          <select class="inq-input" name="experience" id="inqExperience">
+            <option value="">Select one...</option>
+            <option value="Yes">Yes</option>
+            <option value="No, first time">No, this would be my first time</option>
+            <option value="Currently researching">Currently researching</option>
+          </select>
+        </div>
+        <div>
+          <label class="inq-label">Anything else you'd like us to know?</label>
+          <textarea class="inq-input inq-textarea" name="message" id="inqMessage" rows="3" placeholder="Questions, budget range, timeline, preferred contact method..."></textarea>
+        </div>
+        <button class="contact-cta" id="inqSubmitBtn" onclick="submitInquiry(event)">Send Inquiry</button>
+        <p style="font-size:0.7rem;color:var(--muted);text-align:center;">No commitment. No fees until you decide to move forward.</p>
+      </div>
+    </div>
+    <div id="inquirySuccess" style="display:none;text-align:center;padding:30px 0;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">✓</div>
+      <h2 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:8px;">Inquiry Sent</h2>
+      <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:6px;">Thanks for reaching out. We'll be in touch within 24 hours.</p>
+      <p style="font-size:0.8rem;color:var(--muted);">In the meantime, feel free to keep browsing.</p>
+      <button class="btn-primary" onclick="closeInquiry()" style="margin-top:20px;">Back to Browsing</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────
+//  State
+// ─────────────────────────────────────────
+let listings = [];
+let CONFIG = { workerUrl: '', apiKey: '' };
+const DOP_RATE = 0.017;
+const SQM_TO_SQFT = 10.7639;
+
+function toPesos(l) {
+  if (l.price_currency === 'DOP') return l.price_raw;
+  // Convert USD to DOP for display (60 DOP per 1 USD)
+  const dop = Math.round(l.price_usd * 60);
+  if (dop >= 1000000) return 'RD$' + (dop / 1000000).toFixed(1) + 'M';
+  if (dop >= 1000) return 'RD$' + Math.round(dop / 1000).toLocaleString() + 'K';
+  return 'RD$' + dop.toLocaleString();
+}
+
+function loadConfig() {
+  try {
+    const raw = localStorage.getItem('us2dr_config');
+    if (raw) CONFIG = JSON.parse(raw);
+    document.getElementById('workerUrl').value = CONFIG.workerUrl || '';
+    document.getElementById('apiKey').value = CONFIG.apiKey || '';
+  } catch(e) {}
+}
+
+function saveConfig() {
+  CONFIG.workerUrl = document.getElementById('workerUrl').value.trim();
+  CONFIG.apiKey = document.getElementById('apiKey').value.trim();
+  localStorage.setItem('us2dr_config', JSON.stringify(CONFIG));
+  loadListings();
+  showTab('browse');
+}
+
+// ─────────────────────────────────────────
+//  Data loading
+// ─────────────────────────────────────────
+async function loadListings() {
+  // Try loading from Worker API
+  if (CONFIG.workerUrl) {
+    try {
+      const res = await fetch(CONFIG.workerUrl.replace(/\/$/, '') + '/api/listings');
+      if (res.ok) {
+        listings = await res.json();
+        populateFilters();
+        renderGrid();
+        return;
+      }
+    } catch(e) { console.error('Failed to load from worker:', e); }
+  }
+
+  // Try loading from localStorage
+  try {
+    const raw = localStorage.getItem('us2dr_listings');
+    if (raw) {
+      listings = JSON.parse(raw);
+      populateFilters();
+      renderGrid();
+      return;
+    }
+  } catch(e) {}
+
+  // Show empty state
+  renderGrid();
+}
+
+function populateFilters() {
+  const regions = new Set();
+  listings.forEach(l => { if (l.region) regions.add(l.region); });
+  const sel = document.getElementById('fRegion');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">All Locations</option>';
+  [...regions].sort().forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r; opt.textContent = r;
+    sel.appendChild(opt);
+  });
+  sel.value = cur;
+}
+
+// ─────────────────────────────────────────
+//  Browse grid
+// ─────────────────────────────────────────
+function getFilteredListings() {
+  let filtered = [...listings];
+  const region = document.getElementById('fRegion')?.value;
+  const type = document.getElementById('fType')?.value;
+  const maxPrice = parseInt(document.getElementById('fPrice')?.value) || 0;
+  const minBeds = parseInt(document.getElementById('fBeds')?.value) || 0;
+  const search = (document.getElementById('fSearch')?.value || '').toLowerCase();
+  const sort = document.getElementById('fSort')?.value || 'newest';
+
+  if (region) filtered = filtered.filter(l => l.region === region);
+  if (type) filtered = filtered.filter(l => l.property_type === type);
+  if (maxPrice) filtered = filtered.filter(l => l.price_usd > 0 && l.price_usd <= maxPrice);
+  if (minBeds) filtered = filtered.filter(l => l.bedrooms >= minBeds);
+  if (search) filtered = filtered.filter(l => {
+    const text = [l.title_en, l.title_es, l.region, l.location_full, l.summary].filter(Boolean).join(' ').toLowerCase();
+    return text.includes(search);
+  });
+
+  filtered.sort((a, b) => {
+    switch(sort) {
+      case 'price-asc': return (a.price_usd || 0) - (b.price_usd || 0);
+      case 'price-desc': return (b.price_usd || 0) - (a.price_usd || 0);
+      case 'sqft-desc': return (b.construction_sqft || 0) - (a.construction_sqft || 0);
+      default: return new Date(b.scraped_at || 0) - new Date(a.scraped_at || 0);
+    }
+  });
+
+  return filtered;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('propertyGrid');
+  const filtered = getFilteredListings();
+  document.getElementById('filterCount').textContent = filtered.length + ' of ' + listings.length + ' properties';
+
+  if (listings.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <h2>No Properties Loaded</h2>
+      <p>Go to <a onclick="showTab('settings')" style="cursor:pointer;text-decoration:underline;">Settings</a> to connect your Worker API, or trigger a scrape first.</p>
+    </div>`;
+    return;
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><h2>No matches</h2><p>Try adjusting your filters.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((l, i) => {
+    const photo = l.photos && l.photos.length > 0 ? l.photos[0] : '';
+    const photoStyle = photo ? `background-image:url('${photo}')` : '';
+    const title = l.title_en || l.title_es || l.property_type + ' in ' + l.region;
+    const hook = l.summary || l.investment_overview?.substring(0, 140) + '...' || (l.description_es ? l.description_es.substring(0, 120) + '...' : '');
+    const price = l.price_usd ? '$' + l.price_usd.toLocaleString() : l.price_raw;
+    const specs = [];
+    if (l.bedrooms) specs.push(l.bedrooms + ' bed');
+    if (l.bathrooms) specs.push(l.bathrooms + ' bath');
+    if (l.construction_sqft) specs.push(l.construction_sqft.toLocaleString() + ' ft²');
+
+    return `<div class="property-card" onclick="openListing('${l.id}')">
+      <div class="card-img" style="${photoStyle}">
+        <span class="card-tag">${l.property_type}</span>
+        ${l.photos && l.photos.length > 1 ? `<span class="card-photos">📷 ${l.photos.length}</span>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-price">${price}</div>
+        <div class="card-location">${l.region}${l.location_full && l.location_full !== l.region ? ' — ' + l.location_full : ''}</div>
+        <div class="card-specs">${specs.join(' · ')}</div>
+        <div class="card-hook">${hook}</div>
+        ${l.price_raw ? `<div class="card-local-price">Local: ${toPesos(l)}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────
+//  Individual listing page
+// ─────────────────────────────────────────
+function openListing(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+
+  showTab('listing');
+
+  document.getElementById('listingBreadcrumb').innerHTML = `<a onclick="showTab('browse')" style="cursor:pointer">Browse</a> → ${l.region} → ${l.title_en || l.title_es || l.property_type}`;
+
+  const price = l.price_usd ? '$' + l.price_usd.toLocaleString() : l.price_raw;
+  const ppsf = l.price_per_sqft ? '$' + l.price_per_sqft + ' per ft²' : '';
+
+  // Gallery
+  const mainPhoto = l.photos?.[0] || '';
+  const thumb1 = l.photos?.[1] || '';
+  const thumb2 = l.photos?.[2] || '';
+
+  // Scorecard
+  let scorecardHtml = '';
+  if (l.scorecard) {
+    scorecardHtml = `<div class="scorecard"><h3>Investment Scorecard</h3>
+      ${l.scorecard.map(s => {
+        const cls = s.score >= 7 ? 's-high' : s.score >= 4 ? 's-mid' : 's-low';
+        const bcls = s.score >= 7 ? 'b-high' : s.score >= 4 ? 'b-mid' : 'b-low';
+        return `<div class="score-row"><span class="score-label">${s.label}</span><span><span class="score-val ${cls}">${s.text}</span><span class="bar-wrap"><span class="bar ${bcls}" style="width:${s.score*10}%"></span></span></span></div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  // Opportunities
+  let oppHtml = '';
+  if (l.opportunities && l.opportunities.length) {
+    oppHtml = `<div class="opp-box"><h3>Why This Could Work</h3>${l.opportunities.map(o => `<div class="opp-item">${o}</div>`).join('')}</div>`;
+  }
+
+  // Caveats
+  let caveatHtml = '';
+  if (l.caveats && l.caveats.length) {
+    caveatHtml = `<div class="caveat-box"><h3>What to Watch</h3>${l.caveats.map(c => `<div class="caveat-item">${c}</div>`).join('')}</div>`;
+  }
+
+  // Amenities
+  const amenHtml = (l.amenities_en || l.amenities_es || []).map(a => `<span class="amenity">${a}</span>`).join('');
+
+  // Analysis section
+  const analysisHtml = l.analyzed ? `
+    <div class="section">
+      <h2>Investment Overview <span class="ai-badge">Specialized Analysis</span></h2>
+      <p class="section-text">${l.investment_overview || l.summary || ''}</p>
+    </div>
+    ${scorecardHtml}
+    ${oppHtml}
+    ${caveatHtml}
+  ` : `
+    <div class="section">
+      <h2>Investment Analysis</h2>
+      <p class="section-text" style="color:var(--muted)">Analysis is being generated — check back shortly.</p>
+    </div>
+  `;
+
+  document.getElementById('listingContent').innerHTML = `
+    <div class="gallery">
+      <div class="gallery-main" style="background-image:url('${mainPhoto}');background-size:cover;background-position:center">
+        ${l.photos?.length > 1 ? `<div class="photo-count">📷 ${l.photos.length} Photos</div>` : ''}
+      </div>
+      <div class="gallery-thumb" style="background-image:url('${thumb1}');background-size:cover;background-position:center"></div>
+      <div class="gallery-thumb" style="background-image:url('${thumb2}');background-size:cover;background-position:center"></div>
+    </div>
+
+    <div class="listing-main">
+      <h1>${l.title_en || l.title_es || l.property_type + ' in ' + l.region}</h1>
+      <div class="listing-location">📍 ${l.region}, Dominican Republic${l.location_full && l.location_full !== l.region ? ' — ' + l.location_full : ''}</div>
+
+      <div class="listing-specs">
+        ${l.bedrooms ? `<div class="spec"><span class="spec-value">${l.bedrooms}</span><span class="spec-label">Bedrooms</span></div>` : ''}
+        ${l.bathrooms ? `<div class="spec"><span class="spec-value">${l.bathrooms}</span><span class="spec-label">Bathrooms</span></div>` : ''}
+        ${l.construction_sqft ? `<div class="spec"><span class="spec-value">${l.construction_sqft.toLocaleString()} ft²</span><span class="spec-label">Built Area <span class="spec-secondary">(${l.construction_sqm} m²)</span></span></div>` : ''}
+        ${l.land_sqft ? `<div class="spec"><span class="spec-value">${l.land_sqft.toLocaleString()} ft²</span><span class="spec-label">Lot Size <span class="spec-secondary">(${l.land_sqm} m²)</span></span></div>` : ''}
+        ${l.parking ? `<div class="spec"><span class="spec-value">${l.parking}-Car</span><span class="spec-label">Parking</span></div>` : ''}
+      </div>
+
+      ${analysisHtml}
+
+      <div class="section">
+        <h2>Full Description</h2>
+        <p class="section-text">${l.description_en || l.description_es || 'No description available.'}</p>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;font-style:italic;">Original listing in Spanish from local Dominican portal · Translated and analyzed for international investors</p>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="price-card">
+        <div class="price-main">${price}</div>
+        <div class="price-sub">${ppsf}${l.construction_sqm ? ` <span style="opacity:0.5">· $${Math.round(l.price_usd / l.construction_sqm)}/m²</span>` : ''}</div>
+        <div class="price-local">Local listing price: <strong>${toPesos(l)}</strong></div>
+        <div class="price-badge">Listed at local Dominican pricing — no international markup</div>
+        <button class="contact-cta" onclick="openInquiry('${l.id}')">Inquire About This Property →</button>
+        <p class="contact-sub">Your inquiry goes directly to our team. No commitment, no fees until you decide to move forward.</p>
+      </div>
+
+      <div class="detail-card">
+        <h3>Property Details</h3>
+        <div class="detail-row"><span class="detail-label">Type</span><span class="detail-val">${l.property_type}</span></div>
+        <div class="detail-row"><span class="detail-label">Condition</span><span class="detail-val">${l.condition_en || l.condition_es || 'N/A'}</span></div>
+        ${l.construction_sqft ? `<div class="detail-row"><span class="detail-label">Built Area</span><span class="detail-val">${l.construction_sqft.toLocaleString()} ft² <span style="color:var(--muted);font-weight:400;font-size:0.78rem">(${l.construction_sqm} m²)</span></span></div>` : ''}
+        ${l.land_sqft ? `<div class="detail-row"><span class="detail-label">Lot Size</span><span class="detail-val">${l.land_sqft.toLocaleString()} ft² <span style="color:var(--muted);font-weight:400;font-size:0.78rem">(${l.land_sqm} m²)</span></span></div>` : ''}
+        ${l.bedrooms ? `<div class="detail-row"><span class="detail-label">Bedrooms</span><span class="detail-val">${l.bedrooms}</span></div>` : ''}
+        ${l.bathrooms ? `<div class="detail-row"><span class="detail-label">Bathrooms</span><span class="detail-val">${l.bathrooms}</span></div>` : ''}
+        ${l.parking ? `<div class="detail-row"><span class="detail-label">Parking</span><span class="detail-val">${l.parking} vehicles</span></div>` : ''}
+        <div class="detail-row"><span class="detail-label">Est. Transfer Tax (3%)</span><span class="detail-val">~$${Math.round(l.price_usd * 0.03).toLocaleString()}</span></div>
+        ${amenHtml ? `<div class="amenities">${amenHtml}</div>` : ''}
+      </div>
+    </div>
+
+    <div class="disclaimer">Listing data sourced from Dominican Republic property portals and translated for English-speaking investors. All investments carry risk. Title verification, legal review, and independent appraisal strongly recommended before purchase. US2DR acts as a facilitation service — our fee is separate from the property listing price.</div>
+  `;
+}
+
+// ─────────────────────────────────────────
+//  Claude Analysis
+// ─────────────────────────────────────────
+async function analyzeListing(id) {
+  const idx = listings.findIndex(x => x.id === id);
+  if (idx === -1) return;
+  const l = listings[idx];
+
+  const btn = document.getElementById('analyzeBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Analyzing...'; }
+
+  const prompt = `You are a real estate investment analyst writing for American investors considering property in the Dominican Republic. Translate all Spanish content to natural American English. Use American units (sq ft, not m²) as primary, with metric in parentheses where helpful. All prices in USD.
+
+PROPERTY DATA:
+- ID: ${l.id}
+- Type: ${l.property_type}
+- Location: ${l.region}, ${l.location_full}
+- Price: ${l.price_raw} (${l.price_usd ? '$' + l.price_usd.toLocaleString() + ' USD' : 'N/A'})
+- Bedrooms: ${l.bedrooms}, Bathrooms: ${l.bathrooms}, Parking: ${l.parking}
+- Built area: ${l.construction_sqft} sq ft (${l.construction_sqm} m²)
+- Lot size: ${l.land_sqft} sq ft (${l.land_sqm} m²)
+- Condition: ${l.condition_en || l.condition_es}
+- Amenities (Spanish): ${(l.amenities_es || []).join(', ')}
+- Description (Spanish): ${l.description_es || 'N/A'}
+
+Respond ONLY with valid JSON — no markdown, no backticks:
+{
+  "title_en": "Compelling English title that highlights the key selling point",
+  "description_en": "Full English translation of the description, written naturally for Americans. Use sq ft not m². Include all details.",
+  "summary": "One compelling sentence for the browse card — the hook that makes someone click",
+  "investment_overview": "3-5 sentence investment analysis. Cover what it is, what makes it interesting, rental potential (be specific about Airbnb nightly rates and long-term monthly rates for this area if you can estimate), and who this property is best suited for. Use specific dollar figures. Be nuanced about tourism — Santo Domingo has diaspora/business Airbnb demand, not just resort areas.",
+  "scorecard": [
+    {"label": "Long-term Rental Yield", "text": "Strong/Moderate/Limited", "score": 8},
+    {"label": "Short-term / Airbnb Potential", "text": "Strong/Moderate/Limited", "score": 5},
+    {"label": "Appreciation Potential", "text": "Strong/Moderate/Limited", "score": 6},
+    {"label": "Ease of Remote Management", "text": "High/Moderate/Challenging", "score": 7},
+    {"label": "Entry Price", "text": "Very Accessible/Moderate/Premium", "score": 8}
+  ],
+  "opportunities": ["3-5 specific reasons this could be a good investment. Use dollar figures where possible. Be specific to THIS property and location."],
+  "caveats": ["3-5 honest things to watch. Include title verification, relevant taxes, management needs. Be informative not scary. If something is common to all DR properties, say so."],
+  "amenities_en": ["English translations of each amenity"]
+}`;
+
+  try {
+    const endpoint = CONFIG.workerUrl
+      ? CONFIG.workerUrl.replace(/\/$/, '')
+      : 'https://api.anthropic.com/v1/messages';
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': CONFIG.apiKey,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1500,
+        messages: [{ role: 'user', content: prompt }],
+      }),
+    });
+
+    const data = await res.json();
+    if (!data?.content) throw new Error('Unexpected API response');
+
+    let raw = data.content.map(b => b.text || '').join('');
+    raw = raw.replace(/```json|```/g, '').trim();
+    const analysis = JSON.parse(raw);
+
+    // Merge analysis into listing
+    Object.assign(listings[idx], analysis, { analyzed: true, analysis_timestamp: new Date().toISOString() });
+
+    // Save to localStorage
+    localStorage.setItem('us2dr_listings', JSON.stringify(listings));
+
+    // Re-render
+    openListing(id);
+
+  } catch (err) {
+    console.error('Analysis failed:', err);
+    if (btn) { btn.disabled = false; btn.textContent = 'Analysis failed — try again'; }
+  }
+}
+
+// ─────────────────────────────────────────
+//  Inquiry form
+// ─────────────────────────────────────────
+let currentInquiryListing = null;
+
+function openInquiry(listingId) {
+  const l = listingId ? listings.find(x => x.id === listingId) : null;
+  currentInquiryListing = l;
+  const modal = document.getElementById('inquiryModal');
+  const propInfo = document.getElementById('inquiryProperty');
+  const hiddenProp = document.getElementById('inqPropertyInfo');
+
+  if (l) {
+    const title = l.title_en || l.title_es || l.property_type + ' in ' + l.region;
+    propInfo.innerHTML = `
+      <div style="background:var(--surface2);border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+        <div style="font-weight:600;font-size:0.9rem;">${title}</div>
+        <div style="font-size:0.8rem;color:var(--ink2);margin-top:2px;">${l.region} · $${l.price_usd?.toLocaleString()} · ${l.bedrooms} bed / ${l.bathrooms} bath</div>
+      </div>`;
+    hiddenProp.value = title + ' | ' + l.id + ' | $' + l.price_usd?.toLocaleString() + ' | ' + l.region;
+  } else {
+    propInfo.innerHTML = '';
+    hiddenProp.value = 'General inquiry';
+  }
+
+  document.getElementById('inqName').value = '';
+  document.getElementById('inqEmail').value = '';
+  document.getElementById('inqPhone').value = '';
+  document.getElementById('inqInterest').value = '';
+  document.getElementById('inqExperience').value = '';
+  document.getElementById('inqMessage').value = '';
+  document.getElementById('inquirySuccess').style.display = 'none';
+  document.getElementById('inquiryForm').style.display = 'block';
+  modal.classList.add('open');
+}
+
+function closeInquiry(e) {
+  if (!e || e.target === document.getElementById('inquiryModal')) {
+    document.getElementById('inquiryModal').classList.remove('open');
+  }
+}
+
+async function submitInquiry(e) {
+  e.preventDefault();
+  const btn = document.getElementById('inqSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const data = {
+    name: document.getElementById('inqName').value,
+    email: document.getElementById('inqEmail').value,
+    phone: document.getElementById('inqPhone').value,
+    property: document.getElementById('inqPropertyInfo').value,
+    interest: document.getElementById('inqInterest').value,
+    experience: document.getElementById('inqExperience').value,
+    message: document.getElementById('inqMessage').value,
+  };
+
+  try {
+    const res = await fetch('https://formspree.io/f/xojkaqwb', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    });
+
+    if (res.ok) {
+      document.getElementById('inquiryForm').style.display = 'none';
+      document.getElementById('inquirySuccess').style.display = 'block';
+    } else {
+      alert('Something went wrong — please email us directly at cale.briscoe@gmail.com');
+    }
+  } catch (err) {
+    alert('Something went wrong — please email us directly at cale.briscoe@gmail.com');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Send Inquiry';
+}
+
+// ─────────────────────────────────────────
+//  Navigation
+// ─────────────────────────────────────────
+function showTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─────────────────────────────────────────
+//  Init
+// ─────────────────────────────────────────
+loadConfig();
+loadListings();
+</script>
+</body>
+</html>
